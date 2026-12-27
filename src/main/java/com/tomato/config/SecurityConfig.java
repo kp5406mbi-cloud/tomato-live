@@ -199,6 +199,9 @@ public class SecurityConfig {
                                 "/error"
                         ).permitAll()
 
+                                // Public homepage
+                                .requestMatchers(HttpMethod.GET, "/").permitAll()
+
                                 .requestMatchers("/api/riders/**").hasRole("RIDER")
 
                         .anyRequest().authenticated()
