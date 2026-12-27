@@ -194,10 +194,13 @@ public class SecurityConfig {
                         // Admin operations
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
 
-                        .requestMatchers(
-                                "/actuator/health",
-                                "/error"
-                        ).permitAll()
+                                .requestMatchers(
+                                        "/actuator/health",
+                                        "/error",
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html",
+                                        "/v3/api-docs/**"
+                                ).permitAll()
 
                                 // Public homepage
                                 .requestMatchers(HttpMethod.GET, "/").permitAll()
